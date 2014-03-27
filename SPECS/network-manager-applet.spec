@@ -5,22 +5,24 @@
 %define nm_version      1:0.9.9.0
 %define obsoletes_ver   1:0.9.7
 
-%define snapshot .git20131108
+%define snapshot .git20140307
+%define git_sha .7fd6433
 %define realversion 0.9.9.0
 
 Name: network-manager-applet
 Summary: A network control and status applet for NetworkManager
 Version: 0.9.9.0
-Release: 8%{snapshot}%{?dist}
+Release: 15%{snapshot}%{?dist}
 Group: Applications/System
 License: GPLv2+
 URL: http://www.gnome.org/projects/NetworkManager/
 Obsoletes: NetworkManager-gnome < %{obsoletes_ver}
 
-Source: http://ftp.gnome.org/pub/GNOME/sources/network-manager-applet/0.9/%{name}-%{realversion}%{snapshot}.tar.bz2
+Source: http://ftp.gnome.org/pub/GNOME/sources/network-manager-applet/0.9/%{name}-%{realversion}%{snapshot}%{git_sha}.tar.bz2
 Patch0: nm-applet-no-notifications.patch
 Patch1: nm-applet-wifi-dialog-ui-fixes.patch
 Patch2: applet-ignore-deprecated.patch
+Patch3: rh1054212-bluetooth.patch
 
 Requires: NetworkManager >= %{nm_version}
 Requires: NetworkManager-glib >= %{nm_version}
@@ -33,6 +35,7 @@ Requires: nm-connection-editor = %{version}-%{release}
 
 BuildRequires: NetworkManager-devel >= %{nm_version}
 BuildRequires: NetworkManager-glib-devel >= %{nm_version}
+BuildRequires: ModemManager-glib-devel >= 1.0
 BuildRequires: dbus-devel >= %{dbus_version}
 BuildRequires: dbus-glib-devel >= %{dbus_glib_version}
 BuildRequires: glib2-devel >= %{glib2_version}
@@ -104,6 +107,7 @@ nm-applet, nm-connection-editor, and the GNOME control center.
 %patch0 -p1 -b .no-notifications
 %patch1 -p1 -b .applet-wifi-ui
 %patch2 -p1 -b .no-deprecated
+%patch3 -p1 -b .bluetooth
 
 %build
 autoreconf -i -f
@@ -111,6 +115,7 @@ intltoolize --force
 %configure \
     --disable-static \
     --with-bluetooth \
+    --with-modem-manager-1=yes \
     --enable-more-warnings=yes \
     --disable-migration
 make %{?_smp_mflags}
@@ -220,7 +225,32 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_datadir}/gir-1.0/NMGtk-1.0.gir
 
 %changelog
-* Fri Nov  8 2013 Dan Williams <dcbw@redhat.com> - 0.9.9.0-7.git20131108
+* Wed Mar 26 2014 Dan Winship <danw@redhat.com> - 0.9.9.0-15.git20140307
+- Make Bluetooth plugin work more than once (rh #1054212)
+
+* Thu Mar 20 2014 Dan Winship <danw@redhat.com> - 0.9.9.0-14.git20140307
+- Add ModemManager-glib-devel to BuildRequires to fix Bluetooth (rh #1054212)
+
+* Fri Mar  7 2014 Jiří Klimeš <jklimes@redhat.com> - 0.9.9.0-13.git20140307
+- Update to new git master snapshot
+- connection-editor: allow VLANs/slaves of more device types (rh #1045203)
+- connection-editor: add DCB configuration UI (bgo #711032) (rh #1068688) 
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.9.9.0-12.git20131212
+- Mass rebuild 2014-01-24
+
+* Wed Jan 15 2014 Dan Winship <danw@redhat.com> - 0.9.9.0-11.git20131212
+- Fix keyboard activation of bridge priority field (rh #1036142)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.9.9.0-10.git20131212
+- Mass rebuild 2013-12-27
+
+* Fri Dec 13 2013 Dan Williams <dcbw@redhat.com> - 0.9.9.0-9.git20131212
+- applet: fix crash if some resources were not available (rh #1034500)
+- editor: default to user-saved secrets and allow changing secret storage (rh #879566)
+- applet/editor: fix various Coverity-found defects (rh #1025894)
+
+* Fri Nov  8 2013 Dan Williams <dcbw@redhat.com> - 0.9.9.0-8.git20131108
 - editor: improve handling of NPAR/SRIOV devices in bonds (rh #804527)
 - editor: allow creating bridge masters without slaves
 
