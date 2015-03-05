@@ -1,18 +1,18 @@
 %define gtk3_version    3.0.1
 %define glib2_version   2.32.0
 %define dbus_version    1.4
-%define dbus_glib_version 0.86
-%define nm_version      1:0.9.9.0
+%define dbus_glib_version 0.100
+%define nm_version      1:1.0.0
 %define obsoletes_ver   1:0.9.7
 
-%define snapshot .git20140307
-%define git_sha .7fd6433
-%define realversion 0.9.9.0
+%define snapshot .git20150122
+%define git_sha .76569a46
+%define realversion 1.0.0
 
 Name: network-manager-applet
 Summary: A network control and status applet for NetworkManager
-Version: 0.9.9.0
-Release: 15%{snapshot}%{?dist}
+Version: 1.0.0
+Release: 2%{snapshot}%{git_sha}%{?dist}
 Group: Applications/System
 License: GPLv2+
 URL: http://www.gnome.org/projects/NetworkManager/
@@ -22,7 +22,7 @@ Source: http://ftp.gnome.org/pub/GNOME/sources/network-manager-applet/0.9/%{name
 Patch0: nm-applet-no-notifications.patch
 Patch1: nm-applet-wifi-dialog-ui-fixes.patch
 Patch2: applet-ignore-deprecated.patch
-Patch3: rh1054212-bluetooth.patch
+Patch3: 0001-Revert-applet-don-t-check-for-gnome-shell-bgo-707953.patch
 
 Requires: NetworkManager >= %{nm_version}
 Requires: NetworkManager-glib >= %{nm_version}
@@ -107,7 +107,7 @@ nm-applet, nm-connection-editor, and the GNOME control center.
 %patch0 -p1 -b .no-notifications
 %patch1 -p1 -b .applet-wifi-ui
 %patch2 -p1 -b .no-deprecated
-%patch3 -p1 -b .bluetooth
+%patch3 -p1 -b .revert-shell-watcher-removal
 
 %build
 autoreconf -i -f
@@ -225,6 +225,19 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_datadir}/gir-1.0/NMGtk-1.0.gir
 
 %changelog
+* Thu Jan 22 2015 Dan Williams <dcbw@redhat.com> - 1.0.0-2.git20150122.76569a46
+- editor: fix IPoIB editing support (rh #1182560)
+
+* Fri Jan  9 2015 Dan Williams <dcbw@redhat.com> - 1.0.0-1
+- Update to 1.0 release
+
+* Tue Nov 25 2014 Dan Williams <dcbw@redhat.com> - 0.9.11.0-2.git20141125.b4973b85
+- New snapshot
+
+* Wed Nov 19 2014 Dan Williams <dcbw@redhat.com> - 0.9.11.0-1.git20141119.a06c7cd3
+- Update translations (rh #1081943)
+- Allow creating master devices without slaves (rh #1075198)
+
 * Wed Mar 26 2014 Dan Winship <danw@redhat.com> - 0.9.9.0-15.git20140307
 - Make Bluetooth plugin work more than once (rh #1054212)
 
