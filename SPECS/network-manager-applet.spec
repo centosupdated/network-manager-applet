@@ -3,9 +3,9 @@
 %global nm_version      1:1.1.0
 %global obsoletes_ver   1:0.9.7
 
-%global rpm_version 1.8.10
-%global real_version 1.8.10
-%global release_version 5
+%global rpm_version 1.8.22
+%global real_version 1.8.22
+%global release_version 2
 
 %global real_version_major %(printf '%s' '%{real_version}' | sed -n 's/^\\([1-9][0-9]*\\.[1-9][0-9]*\\)\\.[1-9][0-9]*$/\\1/p')
 
@@ -26,9 +26,7 @@ Obsoletes: NetworkManager-gnome < %{obsoletes_ver}
 
 Source: https://download.gnome.org/sources/network-manager-applet/%{real_version_major}/%{name}-%{real_version}.tar.xz
 Patch1: 0001-nm-applet-no-notifications.patch
-Patch2: 0002-fix-vpn-get-data-crash-rh1541565.patch
-Patch3: 0003-fix-cert-chooser-for-no-modules-bgo785674.patch
-Patch4: 0004-translations-rh1608325.patch
+Patch2: 0001-po-RHEL-8.1-translations-rh1690001.patch
 
 Requires: NetworkManager >= %{nm_version}
 Requires: libnotify >= 0.4.3
@@ -58,6 +56,7 @@ BuildRequires: libsecret-devel >= 0.12
 BuildRequires: jansson-devel
 BuildRequires: gcr-devel
 BuildRequires: libselinux-devel
+BuildRequires: mobile-broadband-provider-info-devel
 
 %description
 This package contains a network control and status notification area applet
@@ -129,8 +128,6 @@ This package deprecates libnm-gtk.
 %setup -q -n "%{name}-%{real_version}"
 %patch1 -p1
 %patch2 -p1
-%patch3 -p1
-%patch4 -p1
 
 %build
 %meson \
@@ -191,7 +188,7 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/nm-connection-edit
 %{_datadir}/icons/hicolor/*/apps/nm-no-connection.*
 %{_datadir}/icons/hicolor/16x16/apps/nm-vpn-standalone-lock.png
 %{_datadir}/glib-2.0/schemas/org.gnome.nm-applet.gschema.xml
-%{_datadir}/appdata/nm-connection-editor.appdata.xml
+%{_datadir}/metainfo/nm-connection-editor.appdata.xml
 %{_mandir}/man1/nm-connection-editor*
 %dir %{_datadir}/gnome-vpn-properties
 
@@ -224,6 +221,12 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/nm-connection-edit
 
 
 %changelog
+* Thu Aug 15 2019 Lubomir Rintel <lkundrak@v3.sk> - 1.8.22-2
+- Update translations (rh #1690001)
+
+* Thu May 30 2019 Beniamino Galvani <bgalvani@redhat.com> - 1.8.22-1
+- Update to 1.8.22 release
+
 * Wed Feb 20 2019 Lubomir Rintel <lkundrak@v3.sk> - 1.8.10-5
 - One more translation update (rh #1608325)
 
