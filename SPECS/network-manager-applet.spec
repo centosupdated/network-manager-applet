@@ -7,7 +7,7 @@
 
 %global rpm_version 1.18.0
 %global real_version 1.18.0
-%global release_version 1
+%global release_version 2
 
 %global real_version_major %(printf '%s' '%{real_version}' | sed -n 's/^\\([1-9][0-9]*\\.[1-9][0-9]*\\)\\.[1-9][0-9]*$/\\1/p')
 
@@ -27,7 +27,7 @@ URL: http://www.gnome.org/projects/NetworkManager/
 Obsoletes: NetworkManager-gnome < %{obsoletes_ver}
 
 Source: https://download.gnome.org/sources/network-manager-applet/%{real_version_major}/%{name}-%{real_version}.tar.xz
-#Patch1: 0001-some.patch
+Patch1: 0001-Import-translations-rh1820554.patch
 
 Requires: NetworkManager >= %{nm_version}
 Requires: libnotify >= 0.4.3
@@ -132,6 +132,9 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/nm-connection-edit
 
 
 %changelog
+* Mon Jul 20 2020 Beniamino Galvani <bgalvani@redhat.com> - 1.18.0-2
+- Import translations (rh #1820554)
+
 * Mon Jun 22 2020 Beniamino Galvani <bgalvani@redhat.com> - 1.18.0-1
 - Update to 1.18.0 release (rh #1814748)
 
