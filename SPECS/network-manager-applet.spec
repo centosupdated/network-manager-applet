@@ -5,9 +5,9 @@
 %global libnma_version  1.8.27
 %global obsoletes_ver   1:0.9.7
 
-%global rpm_version 1.18.0
-%global real_version 1.18.0
-%global release_version 3
+%global rpm_version 1.24.0
+%global real_version 1.24.0
+%global release_version 2
 
 %global real_version_major %(printf '%s' '%{real_version}' | sed -n 's/^\\([1-9][0-9]*\\.[1-9][0-9]*\\)\\.[1-9][0-9]*$/\\1/p')
 
@@ -27,8 +27,7 @@ URL: http://www.gnome.org/projects/NetworkManager/
 Obsoletes: NetworkManager-gnome < %{obsoletes_ver}
 
 Source: https://download.gnome.org/sources/network-manager-applet/%{real_version_major}/%{name}-%{real_version}.tar.xz
-Patch1: 0001-Import-translations-rh1820554.patch
-Patch2: 0002-Update-German-translation-rh1938625.patch
+# Patch1: 0001-Patch.patch
 
 Requires: NetworkManager >= %{nm_version}
 Requires: libnotify >= 0.4.3
@@ -113,6 +112,7 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/nm-connection-edit
 %{_datadir}/icons/hicolor/22x22/apps/nm-vpn-active-lock.png
 %{_datadir}/icons/hicolor/22x22/apps/nm-vpn-connecting*.png
 %{_datadir}/icons/hicolor/22x22/apps/nm-wwan-tower.png
+%{_datadir}/icons/hicolor/scalable/apps/*.svg
 %{_datadir}/GConf/gsettings/nm-applet.convert
 %{_sysconfdir}/xdg/autostart/nm-applet.desktop
 %{_mandir}/man1/nm-applet*
@@ -133,6 +133,12 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/nm-connection-edit
 
 
 %changelog
+* Tue Sep 14 2021 Ana Cabral <acabral@redhat.com> - 1.24.0-2
+- Rebuild package
+
+* Mon Sep 6 2021 Ana Cabral <acabral@redhat.com> - 1.24.0-1
+- Update to 1.24.0 release (rh #2001638)
+
 * Mon Aug 16 2021 Ana Cabral <acabral@redhat.com> - 1.18.0-3
 - Fix German translation (rh #1938625, rh #1938627)
 
