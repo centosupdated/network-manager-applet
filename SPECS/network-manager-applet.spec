@@ -7,7 +7,7 @@
 
 %global rpm_version 1.24.0
 %global real_version 1.24.0
-%global release_version 1
+%global release_version 2
 
 %global real_version_major %(printf '%s' '%{real_version}' | sed -n 's/^\\([1-9][0-9]*\\.[1-9][0-9]*\\)\\.[1-9][0-9]*$/\\1/p')
 
@@ -32,6 +32,7 @@ URL: http://www.gnome.org/projects/NetworkManager/
 Obsoletes: NetworkManager-gnome < %{obsoletes_ver}
 
 Source: https://download.gnome.org/sources/network-manager-applet/%{real_version_major}/%{name}-%{real_version}.tar.xz
+Patch1: 0001-Wi-Fi-OWE-Fix-Enhanced-Open-OWE-not-being-saved-prop.patch
 
 Requires: NetworkManager >= %{nm_version}
 Requires: libnotify >= 0.4.3
@@ -158,6 +159,9 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/nm-connection-edit
 
 
 %changelog
+* Tue Feb 22 2022 Ana Cabral <acabral@redhat.com> - 1.24.0-2
+- Fix OWE settings disappearing on nm-connection-editor (rh #2057004)
+
 * Tue Aug 17 2021 Beniamino Galvani <bgalvani@redhat.com> - 1.24.0-1
 - Update to 1.24.0 release
 
