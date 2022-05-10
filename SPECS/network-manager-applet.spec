@@ -5,9 +5,9 @@
 %global libnma_version  1.8.27
 %global obsoletes_ver   1:0.9.7
 
-%global rpm_version 1.18.0
-%global real_version 1.18.0
-%global release_version 3
+%global rpm_version 1.24.0
+%global real_version 1.24.0
+%global release_version 4
 
 %global real_version_major %(printf '%s' '%{real_version}' | sed -n 's/^\\([1-9][0-9]*\\.[1-9][0-9]*\\)\\.[1-9][0-9]*$/\\1/p')
 
@@ -17,18 +17,23 @@
 %bcond_without libnma_gtk4
 %endif
 
+%if 0%{?fedora} || 0%{?rhel} < 9
+%bcond_without appindicator
+%else
+%bcond_with appindicator
+%endif
+
 Name: network-manager-applet
 Summary: A network control and status applet for NetworkManager
 Version: %{rpm_version}
 Release: %{release_version}%{?dist}
-Group: Applications/System
 License: GPLv2+
 URL: http://www.gnome.org/projects/NetworkManager/
 Obsoletes: NetworkManager-gnome < %{obsoletes_ver}
 
 Source: https://download.gnome.org/sources/network-manager-applet/%{real_version_major}/%{name}-%{real_version}.tar.xz
-Patch1: 0001-Import-translations-rh1820554.patch
-Patch2: 0002-Update-German-translation-rh1938625.patch
+# Patch1: 0001-Patch.patch
+Patch1: 0001-Wi-Fi-OWE-Fix-Enhanced-Open-OWE-not-being-saved-prop.patch
 
 Requires: NetworkManager >= %{nm_version}
 Requires: libnotify >= 0.4.3
@@ -59,8 +64,12 @@ BuildRequires: jansson-devel
 BuildRequires: gcr-devel
 BuildRequires: libselinux-devel
 BuildRequires: mobile-broadband-provider-info-devel
+%if %{with appindicator}
 BuildRequires: libappindicator-gtk3-devel
+%endif
+%if 0%{?fedora} || 0%{?rhel} < 9
 BuildRequires: libdbusmenu-gtk3-devel
+%endif
 
 %description
 This package contains a network control and status notification area applet
@@ -83,7 +92,11 @@ utility for use with NetworkManager.
     -Dgcr=true \
     -Dselinux=true \
     -Ddisable-static=true \
+%if %{with appindicator}
     -Dappindicator=yes
+%else
+    -Dappindicator=no
+%endif
 %meson_build
 
 %install
@@ -113,6 +126,7 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/nm-connection-edit
 %{_datadir}/icons/hicolor/22x22/apps/nm-vpn-active-lock.png
 %{_datadir}/icons/hicolor/22x22/apps/nm-vpn-connecting*.png
 %{_datadir}/icons/hicolor/22x22/apps/nm-wwan-tower.png
+%{_datadir}/icons/hicolor/scalable/apps/*.svg
 %{_datadir}/GConf/gsettings/nm-applet.convert
 %{_sysconfdir}/xdg/autostart/nm-applet.desktop
 %{_mandir}/man1/nm-applet*
@@ -133,6 +147,18 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/nm-connection-edit
 
 
 %changelog
+* Tue Feb 22 2022 Ana Cabral <acabral@redhat.com> - 1.24.0-4
+- Fix OWE settings disappearing on nm-connection-editor (rh #2023162)
+
+* Mon Nov 22 2021 Ana Cabral <acabral@redhat.com> - 1.24.0-3
+- Update the spec file
+
+* Tue Sep 14 2021 Ana Cabral <acabral@redhat.com> - 1.24.0-2
+- Rebuild package
+
+* Mon Sep 6 2021 Ana Cabral <acabral@redhat.com> - 1.24.0-1
+- Update to 1.24.0 release (rh #2001638)
+
 * Mon Aug 16 2021 Ana Cabral <acabral@redhat.com> - 1.18.0-3
 - Fix German translation (rh #1938625, rh #1938627)
 
