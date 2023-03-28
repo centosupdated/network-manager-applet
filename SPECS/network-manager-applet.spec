@@ -7,7 +7,7 @@
 
 %global rpm_version 1.26.0
 %global real_version 1.26.0
-%global release_version 1
+%global release_version 2
 
 %global real_version_major %(printf '%s' '%{real_version}' | sed -n 's/^\\([1-9][0-9]*\\.[1-9][0-9]*\\)\\.[1-9][0-9]*$/\\1/p')
 
@@ -33,6 +33,7 @@ Obsoletes: NetworkManager-gnome < %{obsoletes_ver}
 
 Source: https://download.gnome.org/sources/network-manager-applet/%{real_version_major}/%{name}-%{real_version}.tar.xz
 # Patch1: 0001-sample-name.patch
+Patch1: 0001-po-ja-update-Japanese-translation.patch
 
 Requires: NetworkManager >= %{nm_version}
 Requires: libnotify >= 0.4.3
@@ -98,9 +99,7 @@ environment.
 
 %build
 %meson \
-    -Dgcr=true \
     -Dselinux=true \
-    -Ddisable-static=true \
 %if %{with appindicator}
     -Dappindicator=yes
 %else
@@ -160,6 +159,9 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/nm-connection-edit
 
 
 %changelog
+* Fri Oct 07 2022 Lubomir Rintel <lkundrak@v3.sk> - 1.26.0-2
+- Update Japanese translation (rh #2083047)
+
 * Tue Mar 22 2022 Ana Cabral <acabral@redhat.com> - 1.26.0-1
 - Update to 1.26.0 release (rh #2066750)
 
